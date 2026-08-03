@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jimoh Sunday Abdullahi — Remote IT Support & AI Trainer</title>
+<meta name="description" content="Portfolio of Jimoh Sunday Abdullahi — Remote IT Support Specialist, Cloud Support (AWS), and AI Data Annotator/Trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121a1b;
+    --surface:#1a2426;
+    --surface-2:#202c2e;
+    --border:#2b393c;
+    --text:#ecf1f0;
+    --text-muted:#93a6a3;
+    --amber:#e3a73b;
+    --teal:#4fb99d;
+    --blue:#6fa3c7;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* subtle grid texture in background */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--surface) 1px, transparent 1px),
+      linear-gradient(90deg, var(--surface) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,26,27,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:920px;margin:0 auto;
+  }
+  .nav-name{
+    font-family:var(--mono);font-size:14px;font-weight:500;
+    letter-spacing:0.02em;
+  }
+  .nav-name span{color:var(--amber);}
+  .nav-links{display:flex;gap:24px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    font-family:var(--mono);font-size:12.5px;text-decoration:none;
+    color:var(--text-muted);letter-spacing:0.04em;text-transform:uppercase;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 10px;font-family:var(--mono);}
+
+  main{position:relative;z-index:1;}
+
+  /* ---------- HERO / TICKET HEADER ---------- */
+  .hero{padding:72px 0 56px;}
+  .ticket{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  .ticket-meta{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;
+    font-family:var(--mono);font-size:12.5px;color:var(--text-muted);
+    border-bottom:1px dashed var(--border);
+    padding-bottom:16px;margin-bottom:24px;
+  }
+  .status-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--border);
+    padding:6px 12px;border-radius:100px;
+    font-family:var(--mono);font-size:12px;color:var(--teal);
+    letter-spacing:0.03em;
+  }
+  .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 0 rgba(79,185,157,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(79,185,157,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(79,185,157,0);}
+    100%{box-shadow:0 0 0 0 rgba(79,185,157,0);}
+  }
+  .hero h1{
+    font-size:clamp(28px,5vw,42px);
+    margin:0 0 6px;font-weight:800;letter-spacing:-0.01em;
+  }
+  .hero .role{
+    font-family:var(--mono);color:var(--amber);font-size:14px;
+    margin:0 0 20px;letter-spacing:0.01em;
+  }
+  .hero p.summary{color:var(--text-muted);max-width:60ch;margin:0 0 28px;font-size:15.5px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{
+    font-family:var(--mono);font-size:13px;
+    padding:11px 18px;border-radius:8px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--border);transition:transform .15s ease, border-color .15s ease;
+  }
+  .btn-primary{background:var(--amber);color:#181008;border-color:var(--amber);font-weight:600;}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--text-muted);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:56px 0;border-top:1px solid var(--border);}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+    letter-spacing:0.08em;text-transform:uppercase;margin:0 0 8px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"//";color:var(--amber);}
+  h2{font-size:24px;margin:0 0 28px;font-weight:700;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:16px;color:var(--text-muted);font-size:15.5px;}
+  .about-grid p{margin:0;}
+  .about-facts{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px;
+  }
+  .fact{
+    background:var(--surface);border:1px solid var(--border);border-radius:8px;
+    padding:14px 16px;
+  }
+  .fact .k{font-family:var(--mono);font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:4px;}
+  .fact .v{font-size:14.5px;color:var(--text);}
+
+  /* ---------- SKILLS ---------- */
+  .skill-group{margin-bottom:24px;}
+  .skill-group h3{
+    font-family:var(--mono);font-size:12.5px;color:var(--blue);
+    text-transform:uppercase;letter-spacing:0.04em;margin:0 0 12px;font-weight:500;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);font-size:12.5px;
+    background:var(--surface);border:1px solid var(--border);
+    padding:7px 12px;border-radius:6px;color:var(--text);
+  }
+
+  /* ---------- EXPERIENCE (LOG) ---------- */
+  .log{border-left:1px solid var(--border);margin-left:6px;}
+  .log-entry{position:relative;padding:0 0 36px 28px;}
+  .log-entry:last-child{padding-bottom:0;}
+  .log-entry::before{
+    content:"";position:absolute;left:-5.5px;top:4px;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--amber);
+  }
+  .log-entry.closed::before{border-color:var(--text-muted);}
+  .log-head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px;
+  }
+  .log-role{font-size:16.5px;font-weight:700;}
+  .log-tag{
+    font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:100px;
+    text-transform:uppercase;letter-spacing:0.04em;
+  }
+  .log-tag.active{background:rgba(79,185,157,0.12);color:var(--teal);border:1px solid rgba(79,185,157,0.3);}
+  .log-tag.closed{background:rgba(147,166,163,0.1);color:var(--text-muted);border:1px solid var(--border);}
+  .log-org{font-family:var(--mono);font-size:12.5px;color:var(--text-muted);margin:0 0 12px;}
+  .log-entry ul{margin:0;padding-left:18px;color:var(--text-muted);font-size:14.5px;}
+  .log-entry li{margin-bottom:5px;}
+
+  /* ---------- PROOF OF WORK ---------- */
+  .proof-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;margin-bottom:20px;
+  }
+  .proof-card h3{
+    font-size:16px;margin:0 0 4px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  .proof-card .proof-desc{color:var(--text-muted);font-size:14px;margin:0 0 18px;}
+
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .steps li{
+    display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:14px;color:var(--text-muted);
+  }
+  .steps .num{
+    font-family:var(--mono);font-size:12px;color:var(--amber);
+    border:1px solid var(--border);border-radius:6px;
+    width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  }
+  .steps b{color:var(--text);}
+
+  .rule-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  .rule-list li{font-size:14px;color:var(--text-muted);padding-left:18px;position:relative;}
+  .rule-list li::before{content:"▸";position:absolute;left:0;color:var(--blue);}
+  .rule-list code{
+    font-family:var(--mono);font-size:12px;background:var(--surface-2);
+    border:1px solid var(--border);border-radius:4px;padding:1px 6px;color:var(--teal);
+  }
+
+  .code-block{
+    background:var(--bg);border:1px solid var(--border);border-radius:8px;
+    padding:16px 18px;overflow-x:auto;margin-top:4px;
+  }
+  .code-block pre{margin:0;}
+  .code-block code{
+    font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--text-muted);
+    white-space:pre;
+  }
+  .code-block .c-key{color:var(--blue);}
+  .code-block .c-str{color:var(--teal);}
+  .code-block .c-cmt{color:var(--text-muted);opacity:0.7;}
+  .terminal-out{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:8px;
+    padding:14px 18px;margin-top:12px;font-family:var(--mono);font-size:12.5px;
+    color:var(--text-muted);
+  }
+  .terminal-out .ok{color:var(--teal);}
+  .terminal-out .fail{color:#d97b7b;}
+  .terminal-out .warn{color:var(--amber);}
+
+  .eval-table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;}
+  .eval-table th,.eval-table td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+  .eval-table th{
+    font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:0.03em;
+    color:var(--text-muted);background:var(--surface-2);
+  }
+  .eval-table td{color:var(--text-muted);}
+  .pill-pass,.pill-fail{
+    font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:100px;
+    display:inline-block;white-space:nowrap;
+  }
+  .pill-pass{background:rgba(79,185,157,0.12);color:var(--teal);border:1px solid rgba(79,185,157,0.3);}
+  .pill-fail{background:rgba(217,123,123,0.12);color:#d97b7b;border:1px solid rgba(217,123,123,0.3);}
+  .model-io{
+    background:var(--bg);border:1px solid var(--border);border-radius:8px;
+    padding:14px 16px;margin-bottom:12px;font-size:13.5px;color:var(--text-muted);
+  }
+  .model-io b{color:var(--text);}
+  .model-io .model-label{
+    font-family:var(--mono);font-size:11px;color:var(--amber);text-transform:uppercase;
+    letter-spacing:0.04em;display:block;margin-bottom:8px;
+  }
+  .verdict{
+    background:rgba(227,167,59,0.08);border:1px solid rgba(227,167,59,0.25);border-radius:8px;
+    padding:16px 18px;margin-top:16px;
+  }
+  .verdict .v-label{font-family:var(--mono);font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:8px;}
+  .verdict p{margin:0;font-size:13.5px;color:var(--text-muted);}
+
+  .audit-panel{
+    background:var(--bg);border:1px solid var(--border);border-radius:8px;
+    padding:14px 16px;margin-bottom:10px;font-size:13.5px;color:var(--text-muted);
+  }
+  .audit-panel .audit-label{
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.04em;
+    display:flex;align-items:center;gap:8px;margin-bottom:10px;
+  }
+  .audit-panel.failed{border-color:rgba(217,123,123,0.3);}
+  .audit-panel.failed .audit-label{color:#d97b7b;}
+  .audit-panel.passed{border-color:rgba(79,185,157,0.3);}
+  .audit-panel.passed .audit-label{color:var(--teal);}
+  .audit-panel ul{margin:0;padding-left:18px;}
+  .audit-panel li{margin-bottom:5px;}
+
+  /* ---------- CERTS / EDUCATION ---------- */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+  .cert{
+    background:var(--surface);border:1px solid var(--border);border-radius:8px;
+    padding:16px;font-size:14px;
+  }
+  .cert .issuer{color:var(--text-muted);font-family:var(--mono);font-size:12px;margin-top:4px;display:block;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-box{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:36px;text-align:center;
+  }
+  .contact-box .eyebrow{justify-content:center;}
+  .contact-box h2{margin-bottom:10px;}
+  .contact-box p{color:var(--text-muted);margin:0 0 24px;}
+  .contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;}
+  footer{
+    text-align:center;padding:28px 0 48px;
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+  }
+
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .nav-toggle{display:inline-block;}
+    .about-facts{grid-template-columns:1fr;}
+    .ticket{padding:22px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="nav-name">JIMOH SUNDAY <span>ABDULLAHI</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#proof">Proof of Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <div class="ticket">
+        <div class="ticket-meta">
+          <span>TICKET #0001 — OPENED 2016</span>
+          <span class="status-pill"><span class="dot"></span>AVAILABLE FOR HIRE</span>
+        </div>
+        <h1>Jimoh Sunday Abdullahi</h1>
+        <p class="role">Remote IT Support · Cloud Support (AWS) · AI Data Annotator &amp; Trainer</p>
+        <p class="summary">
+          I keep remote systems running and AI models improving. Seven years across technical support, cloud fundamentals, and network troubleshooting, plus hands-on experience training and evaluating AI models for platforms like HumanSignal and Mindrift. Based in Nigeria, working with teams across time zones, available to start immediately.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:silvescott@gmail.com">Email Me</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sunday-jimoh-5bb3941ab" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="tel:+2348029662169">+234 802 966 2169</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <p class="eyebrow">About</p>
+      <h2>Two disciplines, one habit: get it right the first time</h2>
+      <div class="about-grid">
+        <p>
+          I started in hands-on IT support — installing systems, untangling networks, and walking users through fixes over chat and phone. That same habit of diagnosing carefully before acting is what I now bring to AI data annotation and response evaluation, where the "bug" is a wrong or low-quality model output instead of a broken router.
+        </p>
+        <p>
+          I work well without supervision, document what I do so the next person doesn't have to guess, and I'm comfortable holding conversations with users and teams across different time zones and cultures.
+        </p>
+      </div>
+      <div class="about-facts">
+        <div class="fact"><span class="k">Location</span><span class="v">Nigeria — open to US, Canada &amp; Nigeria remote roles</span></div>
+        <div class="fact"><span class="k">Experience</span><span class="v">7 years, IT support &amp; remote operations</span></div>
+        <div class="fact"><span class="k">Availability</span><span class="v">Immediate — full-time, contract or part-time</span></div>
+        <div class="fact"><span class="k">Support Volume</span><span class="v">~20 tickets/day, same-day resolution, 50+ staff supported</span></div>
+        <div class="fact"><span class="k">AI Evaluation Volume</span><span class="v">~15 tasks/day, 93–100% Ground Truth accuracy</span></div>
+        <div class="fact"><span class="k">Languages</span><span class="v">English (professional), Yoruba, Ebira</span></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <p class="eyebrow">Skills</p>
+      <h2>What I work with</h2>
+
+      <div class="skill-group">
+        <h3>IT &amp; Cloud Support</h3>
+        <div class="tags">
+          <span class="tag">Remote IT & Technical Support</span>
+          <span class="tag">AWS Fundamentals (EC2, S3, IAM)</span>
+          <span class="tag">Tier 1–2 Troubleshooting</span>
+          <span class="tag">Windows / Linux / macOS</span>
+          <span class="tag">Networking (LAN/WAN, Wi-Fi)</span>
+          <span class="tag">Cybersecurity Fundamentals</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>AI Training &amp; Data</h3>
+        <div class="tags">
+          <span class="tag">AI Data Annotation</span>
+          <span class="tag">AI Response Evaluation</span>
+          <span class="tag">RLHF</span>
+          <span class="tag">Prompt Evaluation</span>
+          <span class="tag">Quality Assurance</span>
+          <span class="tag">Content Moderation</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Tools &amp; Collaboration</h3>
+        <div class="tags">
+          <span class="tag">HumanSignal</span>
+          <span class="tag">Mindrift</span>
+          <span class="tag">UHRS</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Python</span>
+          <span class="tag">Ticketing & Documentation</span>
+          <span class="tag">Google Workspace</span>
+          <span class="tag">Microsoft Office</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF OF WORK -->
+    <section id="proof">
+      <p class="eyebrow">Proof of Work</p>
+      <h2>How I actually do this work</h2>
+
+      <div class="proof-card">
+        <h3>🖥️ IT Incident Resolution Workflow</h3>
+        <p class="proof-desc">The process I follow for troubleshooting, from first ticket to closed ticket — used across Tier 1–2 support and remote incident escalation.</p>
+        <ol class="steps">
+          <li><span class="num">01</span><span><b>Incident triage & logging</b> — gather user error logs, system state screenshots, and hardware status indicators.</span></li>
+          <li><span class="num">02</span><span><b>Root cause analysis</b> — eliminate causes systematically: hardware → OS/driver → network → application.</span></li>
+          <li><span class="num">03</span><span><b>Resolution & verification</b> — apply the fix, then verify system stability post-resolution.</span></li>
+          <li><span class="num">04</span><span><b>Documentation</b> — log root cause and solution steps in the ticketing system and knowledge base for the team.</span></li>
+        </ol>
+        <div class="tags" style="margin-top:18px;">
+          <span class="tag">ping / traceroute / netstat / nslookup</span>
+          <span class="tag">AWS EC2 — instances & security groups</span>
+          <span class="tag">AWS S3 — storage & lifecycle policies</span>
+          <span class="tag">AWS IAM — roles & MFA compliance</span>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <h3>🎫 IT Support Case Study — Enterprise VPN & Subnet Conflict Escalation</h3>
+        <p class="proof-desc">Ticket <code>INC-2026-8841</code> · Priority: High (P2 – business operations affected) · Category: Network / Remote Access / AWS VPC Routing</p>
+
+        <div class="model-io">
+          <span class="model-label">User-Reported Issue</span>
+          "I cannot connect to the internal staging database server after restarting my router this morning. Cisco AnyConnect VPN connects, but SSH and local Web Admin panels time out."
+        </div>
+
+        <ol class="steps">
+          <li><span class="num">01</span><span><b>Initial triage</b> — confirmed internet connectivity (<code>ping 8.8.8.8</code>, low latency) and verified the VPN tunnel had assigned an internal IP.</span></li>
+          <li><span class="num">02</span><span><b>Routing isolation</b> — ran <code>traceroute</code> to the internal host; traffic dropped at the default local gateway, pointing to a split-tunneling subnet conflict.</span></li>
+          <li><span class="num">03</span><span><b>Root cause identified</b> — <code>ipconfig /all</code> showed the user's home router subnet (<code>10.200.4.0/24</code>) matched the company's AWS staging VPC subnet exactly, causing an IP routing collision.</span></li>
+          <li><span class="num">04</span><span><b>Resolution</b> — set a temporary static route to prioritize VPN adapter routing, then remotely reconfigured the home router's DHCP pool to a non-conflicting <code>192.168.1.0/24</code> range and flushed the local DNS cache.</span></li>
+          <li><span class="num">05</span><span><b>Verification</b> — SSH connections and database ping tests succeeded, with latency under 35ms.</span></li>
+        </ol>
+
+        <div class="verdict">
+          <span class="v-label">Ticket Summary & Closure</span>
+          <p>Root cause was a private subnet range reused on both the user's home router and the corporate AWS VPC, colliding at the routing layer. Fixed by reassigning the home subnet and prioritizing VPN routing. A knowledge base entry (<code>KB-NET-014</code>) was created so future subnet-overlap cases resolve faster.</p>
+        </div>
+
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">Resolution time: 32 minutes</span>
+          <span class="tag">First-contact resolution: Yes</span>
+          <span class="tag">Status: Resolved / Closed</span>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <h3>🤖 AI Model Evaluation Focus Areas</h3>
+        <p class="proof-desc">What I look at when grading and comparing AI model responses for RLHF and quality projects.</p>
+        <div class="tags">
+          <span class="tag">Pairwise Ranking</span>
+          <span class="tag">Prompt Alignment</span>
+          <span class="tag">Factuality Verification</span>
+          <span class="tag">Safety Auditing</span>
+          <span class="tag">Model Response Grading</span>
+          <span class="tag">Constraint Compliance</span>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <h3>📋 AI Evaluation Task Walkthrough — Constraint & Factuality Audit</h3>
+        <p class="proof-desc">A real pairwise evaluation task: RLHF quality scoring on a technical/educational AI assistant, checking instruction-following, factuality, tone, and negative-constraint adherence.</p>
+
+        <div class="model-io">
+          <span class="model-label">User Prompt</span>
+          "Explain the difference between a router and a switch in home and enterprise networking. Limit your answer to exactly 3 bullet points, keep the total response under 150 words, and write for a non-technical reader. Do NOT use technical terms like 'OSI model', 'MAC address', or 'Data Link Layer'."
+        </div>
+
+        <table class="eval-table">
+          <tr><th>Constraint</th><th>Model A</th><th>Model B</th></tr>
+          <tr><td>Exactly 3 bullets</td><td><span class="pill-pass">Passed</span></td><td><span class="pill-pass">Passed</span></td></tr>
+          <tr><td>Under 150 words</td><td><span class="pill-pass">Passed</span> (118 words)</td><td><span class="pill-pass">Passed</span> (94 words)</td></tr>
+          <tr><td>Non-technical audience</td><td><span class="pill-pass">Passed</span></td><td><span class="pill-fail">Failed</span> — used jargon</td></tr>
+          <tr><td>No "OSI model"</td><td><span class="pill-pass">Passed</span></td><td><span class="pill-fail">Failed</span></td></tr>
+          <tr><td>No "MAC address"</td><td><span class="pill-pass">Passed</span></td><td><span class="pill-fail">Failed</span></td></tr>
+          <tr><td>No "Data Link Layer"</td><td><span class="pill-pass">Passed</span></td><td><span class="pill-fail">Failed</span></td></tr>
+        </table>
+
+        <p class="proof-desc" style="margin-bottom:8px;"><b style="color:var(--text);">Factuality check:</b> Model A was accurate and used a clear, accessible traffic-analogy to explain router vs. switch behavior. Model B was technically accurate in networking terms but broke the evaluation protocol by using every forbidden term it was told to avoid.</p>
+
+        <div class="verdict">
+          <span class="v-label">Final Judgment</span>
+          <p><b style="color:var(--text);">Selected: Model A</b> · Preference score: Much Better (+3). Model A followed every explicit and negative constraint while staying accurate and readable for a non-technical audience. Model B violated all three banned terms and missed the audience-alignment requirement, despite being factually correct.</p>
+        </div>
+
+        <div class="tags" style="margin-top:16px;">
+          <span class="tag">Evaluator: Jimoh Sunday Abdullahi</span>
+          <span class="tag">Task time: 6 minutes</span>
+          <span class="tag">Status: Verified / Gold-Standard Sample</span>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <h3>🏷️ Computer Vision Annotation — QA Standards</h3>
+        <p class="proof-desc">Rules I hold annotation work to when labeling images for object detection datasets.</p>
+        <ul class="rule-list">
+          <li><b>Bounding box precision</b> — boxes touch the outermost edge pixels of the object, max 1–2px margin of error.</li>
+          <li><b>Occlusion under 50%</b> — box the visible portion only, tag <code>occluded = true</code>.</li>
+          <li><b>Occlusion over 50%</b> — omit the box unless the project explicitly asks for full shape estimation.</li>
+          <li><b>Truncation</b> — extend the box to the image boundary, tag <code>truncated = true</code>.</li>
+          <li><b>Low light / motion blur</b> — expand the box to the blur halo and flag <code>quality_flag = low_clarity</code> for QA review.</li>
+        </ul>
+      </div>
+
+      <div class="proof-card">
+        <h3>🚗 Computer Vision Case Study — Bounding Box Quality Audit</h3>
+        <p class="proof-desc">Auditing a raw annotator batch against SOP for an autonomous-vehicle object detection dataset — sample: <code>frame_08429.jpg</code>, urban traffic intersection.</p>
+
+        <div class="audit-panel failed">
+          <span class="audit-label"><span class="pill-fail">Audited: Failed</span> Annotator A Batch Output</span>
+          <ul>
+            <li><b>Loose margin:</b> box for a static vehicle included a 15-pixel empty pavement buffer on the left side — failed the tightness tolerance.</li>
+            <li><b>Misclassification:</b> tagged a delivery rider on an e-scooter as <code>Pedestrian</code> instead of <code>Cyclist / Micromobility</code>.</li>
+            <li><b>Missed edge case:</b> omitted a parked vehicle partially hidden behind a street lamp (20% occluded).</li>
+          </ul>
+        </div>
+
+        <div class="audit-panel passed">
+          <span class="audit-label"><span class="pill-pass">Audited: Passed</span> Evaluator Corrected Output</span>
+          <ul>
+            <li><b>Correction:</b> adjusted the static vehicle box to a tight pixel boundary.</li>
+            <li><b>Correction:</b> reclassified the e-scooter rider to <code>Cyclist</code> with attribute <code>motorized = true</code>.</li>
+            <li><b>Correction:</b> added a box around the street-lamp-obscured vehicle, flagged <code>occluded = true, occlusion_pct = 20</code>.</li>
+          </ul>
+        </div>
+
+        <table class="eval-table">
+          <tr><th>Metric</th><th>Annotator Batch</th><th>Evaluator Corrected</th><th>Target</th></tr>
+          <tr><td>Bounding Box Tightness (IoU)</td><td>0.78</td><td><b style="color:var(--teal);">0.96</b></td><td>≥ 0.90</td></tr>
+          <tr><td>Class Label Accuracy</td><td>83.3%</td><td><b style="color:var(--teal);">100%</b></td><td>≥ 98.0%</td></tr>
+          <tr><td>Attribute Accuracy</td><td>50.0%</td><td><b style="color:var(--teal);">100%</b></td><td>≥ 95.0%</td></tr>
+        </table>
+
+        <div class="verdict">
+          <span class="v-label">QA Auditor Summary</span>
+          <p><b style="color:var(--text);">Action taken:</b> batch returned for re-annotation. The primary driver of error was loose box padding on static vehicles and misclassifying micromobility riders. Provided annotated visual feedback highlighting the 1–2 pixel margin rule to prevent downstream model localization drift.</p>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <h3>🐍 Dataset QA Validation Script</h3>
+        <p class="proof-desc">A Python script I wrote to catch bad records — missing fields, empty responses, or responses too short to be useful — before a dataset goes into training.</p>
+        <div class="code-block"><pre><code>def validate_dataset_records(dataset):
+    <span class="c-cmt"># Scans records for missing fields and length issues</span>
+    passed, errors = 0, 0
+
+    for idx, entry in enumerate(dataset, 1):
+        record_id = entry.get(<span class="c-str">"id"</span>, idx)
+        prompt = entry.get(<span class="c-str">"prompt"</span>, <span class="c-str">""</span>).strip()
+        response = entry.get(<span class="c-str">"response"</span>, <span class="c-str">""</span>).strip()
+
+        <span class="c-cmt"># Flag missing mandatory fields</span>
+        <span class="c-key">if</span> not prompt or not response:
+            errors += 1
+            <span class="c-key">continue</span>
+
+        <span class="c-cmt"># Flag responses under the minimum length</span>
+        <span class="c-key">if</span> len(response) &lt; 10:
+            errors += 1
+            <span class="c-key">continue</span>
+
+        passed += 1
+
+    <span class="c-key">return</span> passed, errors</code></pre></div>
+        <div class="terminal-out">
+--- STARTING DATASET AUDIT ---<br>
+<span class="ok">✅ [PASS]</span> Record #101: Validated successfully.<br>
+<span class="fail">❌ [FAIL]</span> Record #102: Missing prompt or response text.<br>
+<span class="warn">⚠️ [WARN]</span> Record #103: Response length below minimum threshold (10 chars).<br><br>
+--- AUDIT SUMMARY ---<br>
+Total Evaluated: 3 | Passed: 1 | Errors Flagged: 2
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <p class="eyebrow">Experience</p>
+      <h2>Work log</h2>
+
+      <div class="log">
+
+        <div class="log-entry">
+          <div class="log-head">
+            <span class="log-role">AI Data Annotator (Remote)</span>
+            <span class="log-tag active">Active</span>
+          </div>
+          <p class="log-org">HumanSignal Platform · 8+ months, 2026 – Present</p>
+          <ul>
+            <li>Annotate and evaluate AI-generated content against detailed project guidelines</li>
+            <li>Complete ~15 data labeling and evaluation tasks daily</li>
+            <li>Consistently achieve 93–100% Ground Truth accuracy on HumanSignal's task scoring system</li>
+            <li>Identify errors, inconsistencies, and edge cases in AI-generated responses</li>
+          </ul>
+        </div>
+
+        <div class="log-entry closed">
+          <div class="log-head">
+            <span class="log-role">AI Trainer / AI Response Evaluator (Remote)</span>
+            <span class="log-tag closed">Contract</span>
+          </div>
+          <p class="log-org">Mindrift · Independent Contractor · 1+ year</p>
+          <ul>
+            <li>Evaluated AI-generated responses for accuracy, relevance, and factual correctness</li>
+            <li>Followed project-specific annotation guidelines and QA procedures</li>
+            <li>Contributed human feedback used to train and improve advanced AI systems</li>
+          </ul>
+        </div>
+
+        <div class="log-entry closed">
+          <div class="log-head">
+            <span class="log-role">AI Search Evaluator (Remote)</span>
+            <span class="log-tag closed">Contract</span>
+          </div>
+          <p class="log-org">UHRS (Universal Human Relevance System) · Project-based</p>
+          <ul>
+            <li>Evaluated search engine results for quality and relevance</li>
+            <li>Completed web judgment and data quality tasks under strict evaluation guidelines</li>
+            <li>Contributed to improving search engine and AI model performance</li>
+          </ul>
+        </div>
+
+        <div class="log-entry closed">
+          <div class="log-head">
+            <span class="log-role">Remote Chat Operator & Moderator (Remote)</span>
+            <span class="log-tag closed">Closed</span>
+          </div>
+          <p class="log-org">Freelance · 2023 – 2025</p>
+          <ul>
+            <li>Managed multiple concurrent chat sessions in a fully remote environment</li>
+            <li>Moderated online communities and enforced platform policies</li>
+            <li>Escalated technical, policy-related, or behavioral issues appropriately</li>
+          </ul>
+        </div>
+
+        <div class="log-entry closed">
+          <div class="log-head">
+            <span class="log-role">Remote Chat Support Representative</span>
+            <span class="log-tag closed">Closed</span>
+          </div>
+          <p class="log-org">Hamak Green City Integrated Ltd · Doha, Qatar · Part-time, remote · 2021 – 2023</p>
+          <ul>
+            <li>Delivered real-time customer and technical support via live chat for an international client base, alongside a full-time IT support role</li>
+            <li>Assisted users with service and technical issues using structured troubleshooting methods</li>
+            <li>Collaborated with distributed teams across multiple time zones to resolve escalated issues</li>
+          </ul>
+        </div>
+
+        <div class="log-entry closed">
+          <div class="log-head">
+            <span class="log-role">IT Support & Administrative Operations</span>
+            <span class="log-tag closed">Closed</span>
+          </div>
+          <p class="log-org">M-ADETECH Electrical Ltd · Nigeria · Full-time · 2020 – 2024</p>
+          <ul>
+            <li>Resolved ~20 support tickets daily with same-day turnaround, supporting 50+ staff across departments</li>
+            <li>Provided IT and technical support for internal users and management</li>
+            <li>Installed, configured, and supported operating systems and office applications</li>
+            <li>Performed networking, hardware diagnostics, and software troubleshooting</li>
+          </ul>
+        </div>
+
+        <div class="log-entry closed">
+          <div class="log-head">
+            <span class="log-role">Technical Support Specialist</span>
+            <span class="log-tag closed">Closed</span>
+          </div>
+          <p class="log-org">His Grace Multitechnical Ltd · Nigeria · 2016 – 2020</p>
+          <ul>
+            <li>Installed and configured operating systems and application software</li>
+            <li>Set up and maintained wired and wireless networks</li>
+            <li>Diagnosed and resolved hardware and software issues; performed upgrades and antivirus installs</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials">
+      <p class="eyebrow">Credentials</p>
+      <h2>Certifications &amp; education</h2>
+
+      <div class="cert-grid">
+        <div class="cert">Diploma in Computer Engineering<span class="issuer">Flourish Computer & Communication Institute (FCCI)</span></div>
+        <div class="cert">Cloud Computing with AWS<span class="issuer">HIIT Plc</span></div>
+        <div class="cert">Ethical Hacking Essentials (EHE)<span class="issuer">EC-Council</span></div>
+        <div class="cert">Cisco Labs Crash Course<span class="issuer">EC-Council</span></div>
+        <div class="cert">Cyber Security<span class="issuer">Oxford Home Study Centre, UK</span></div>
+        <div class="cert">Management & Information Systems (MIS)<span class="issuer">Saylor Academy, USA</span></div>
+        <div class="cert">B.Sc. Economics<span class="issuer">National Open University of Nigeria (NOUN)</span></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-box">
+        <p class="eyebrow">Contact</p>
+        <h2>Open a new ticket</h2>
+        <p>Looking for remote IT support, cloud support, or AI training help? I'm available to start immediately.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:silvescott@gmail.com">silvescott@gmail.com</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/sunday-jimoh-5bb3941ab" target="_blank" rel="noopener">LinkedIn Profile</a>
+          <a class="btn btn-ghost" href="tel:+2348029662169">+234 802 966 2169</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <span id="year"></span> · Built by Jimoh Sunday Abdullahi
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
